@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyscanner"
+version = "1.0.0"
+description = "A transparent scanner for insider-like trading on Polymarket, built on public data."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Guglielmo Anfossi" }]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.28", "pandas>=1.5"]
+keywords = ["polymarket", "prediction markets", "insider trading", "blockchain forensics", "investigation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://anfossi.systems"
+Repository = "https://github.com/Bottegatecnologica/polyscanner"
+
+[project.scripts]
+polyscanner = "polyscanner.run:main"
+
+[tool.setuptools]
+packages = ["polyscanner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
